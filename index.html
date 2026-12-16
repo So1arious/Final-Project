@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Currency Exchange Prediction | Market Intelligence</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="script.js?v=4" defer></script>
+    <link rel="stylesheet" href="style.css?v=4">
+
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand"><span class="brandicon">↗</span> CurrencyExchange<span>Prediction</span></div>
+        <div class="sideheading">WORKSPACE</div>
+        <button type="button" class="nav active" data-view="overview">▦ Market overview</button>
+        <button type="button" class="nav" data-view="analysis">◉ Currency analysis</button>
+        <button type="button" class="nav" data-view="watchlist">☆ Watchlist</button>
+        <button type="button" class="nav" data-view="forecast">⌁ Rate prediction</button>
+        <button type="button" class="nav" data-view="advisor">✦ Exchange Advisor</button>
+        <div class="sideheading">EXCHANGE DATA</div>
+        <p class="muted sideinfo">Historical daily exchange rates from Alpha Vantage. Data is not real time.</p>
+        <div class="sidebarbottom">● Educational Exchange analytics<br><small>Not investment advice</small></div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <div class="eyebrow">MARKET INTELLIGENCE / OVERVIEW</div>
+                <h1>Exchange Dashboard</h1>
+                <p class="muted">Explore historical exchange rates and currency trends.</p>
+            </div>
+            <div class="headerbadge">● Historical exchange rates</div>
+        </header>
+
+        <section class="searchpanel" id="searchPanel">
+            <div>
+                <label for="symbol">CURRENCY PAIR</label>
+                <div class="searchrow">
+                    <input id="symbol" placeholder="e.g. EUR-USD" value="EUR-USD" maxlength="7">
+                    <button id="search">Analyze pair →</button>
+                </div>
+            </div>
+            <div class="quick">
+                <span>POPULAR</span>
+                <button data-symbol="EUR-USD">EUR-USD</button>
+                <button data-symbol="GBP-USD">GBP-USD</button>
+                <button data-symbol="USD-JPY">USD-JPY</button>
+                <button data-symbol="USD-CAD">USD-CAD</button>
+                <button data-symbol="AUD-USD">AUD-USD</button>
+            </div>
+            <div class="directory">
+                <label for="sector">EXPLORE CURRENCY PAIRS</label>
+                <div class="directorycontrols">
+                    <select id="sector" aria-label="Filter by currency group">
+                        <option value="all">All groups</option>
+                    </select>
+                    <input id="companySearch" type="search" placeholder="Currency name or code" aria-label="Search currency pairs">
+                </div>
+                <div id="companyList" class="companylist"></div>
+                <p class="muted small">
+                    Currency directory is a built-in reference list, not every available pair.
+                    Selecting a pair loads its historical rates when available.
+                </p>
+            </div>
+        </section>
+
+        <div id="status" role="status">Enter a currency pair and select Analyze pair.</div>
+
+        <section class="metrics" id="metricsPanel">
+            <article class="metric">
+                <div>LAST CLOSING RATE</div>
+                <strong id="price">—</strong>
+                <small id="change">Daily change —</small>
+            </article>
+            <article class="metric">
+                <div>SESSION HIGH</div>
+                <strong id="high">—</strong>
+                <small>Latest available session</small>
+            </article>
+            <article class="metric">
+                <div>SESSION LOW</div>
+                <strong id="low">—</strong>
+                <small>Latest available session</small>
+            </article>
+            <article class="metric">
+                <div>20-SESSION AVERAGE</div>
+                <strong id="sma">—</strong>
+                <small>Simple moving average</small>
+            </article>
+        </section>
+
+        <section class="contentgrid" id="analysisPanel">
+            <article class="panel chartpanel">
+                <div class="panelhead">
+                    <div>
+                        <div class="eyebrow">RATE HISTORY</div>
+                        <h2><span id="chartSymbol">Currency</span> rate performance</h2>
+                        <p id="asof" class="muted">Select a currency pair to load chart</p>
+                    </div>
+                    <div class="ranges">
+                        <button class="range active" data-count="30">30D</button>
+                        <button class="range" data-count="60">60D</button>
+                        <button class="range" data-count="100">100D</button>
+                    </div>
+                </div>
+                <div class="chartwrap">
+                    <canvas id="chart" aria-label="Historical exchange rate line chart"></canvas>
+                </div>
+                <div class="legend">
+                    <span>● Closing rate</span>
+                    <span>— — 20-session moving average</span>
+                </div>
+            </article>
+
+            <article class="panel consult">
+                <div class="eyebrow">TECHNICAL OVERVIEW</div>
+                <h2>Currency Consultant</h2>
+                <div class="trend" id="trend">Awaiting analysis</div>
+                <p id="analysis">
+                    The consultant evaluates historical closing rates against a simple moving average and explains the observed trend.
+                </p>
+                <!-- Added converter -->
+                <div class="forecastcontrols">
+                    <label for="convertAmount">Convert amount (first currency)</label>
+                    <input id="convertAmount" type="number" min="0" step="any" value="100">
+                </div>
+                <p id="convertResult" role="status">Load a currency pair first.</p>
+            </article>
+        </section>
+
+        <section class="panel forecast-panel" id="forecastPanel">
+            <div class="panelhead">
+                <div>
+                    <div class="eyebrow">EXPERIMENTAL FORECAST · EDUCATIONAL</div>
+                    <h2>Exchange Rate Prediction</h2>
+                </div>
+            </div>
+            <p class="muted">
+                Linear regression on the latest 30 weekday exchange rates. Compare predictions with a held-out test period.
+                Future dates exclude weekends, not market holidays.
+            </p>
+
+            <div class="forecastcontrols">
+                <label for="forecastDays">Forecast sessions</label>
+                <select id="forecastDays">
+                    <option value="3">3 sessions</option>
+                    <option value="5" selected>5 sessions</option>
+                    <option value="10">10 sessions</option>
+                </select>
+                <button type="button" id="predictButton">Generate forecast →</button>
+            </div>
+            <div id="forecastStatus" role="status">Load a currency pair to generate a forecast.</div>
+            <div class="forecastresults" id="forecastResults" hidden>
+                <div class="forecastmetrics">
+                    <div>
+                        <small>Model validation MAE</small>
+                        <strong id="forecastMAE">—</strong>
+                    </div>
+                    <div>
+                        <small>Naive baseline MAE</small>
+                        <strong id="baselineMAE">—</strong>
+                    </div>
+                </div>
+                <div class="forecastchart">
+                    <canvas id="forecastChart" aria-label="Historical exchange rates and experimental future forecast"></canvas>
+                </div>
+                <div id="forecastTable"></div>
+                <p id="forecastWarning" class="muted small"></p>
+            </div>
+        </section>
+
+        <section class="panel advisor-panel" id="advisorPanel">
+            <div class="panelhead">
+                <div>
+                    <div class="eyebrow">RULE-BASED EDUCATIONAL ASSISTANT</div>
+                    <h2>Currency Exchange Decision Assistant</h2>
+                </div>
+                <span class="advisortag">No automated trades</span>
+            </div>
+            <p class="muted">
+                Ask about buying, selling, holding, risk, moving averages, or the selected currency pair.
+                The assistant explains considerations using historical data; it does not predict rates or issue personal trading instructions.
+            </p>
+            <div class="promptchips">
+                <button type="button" data-prompt="Should I buy this currency pair?">Consider buying</button>
+                <button type="button" data-prompt="Should I sell this currency pair?">Consider selling</button>
+                <button type="button" data-prompt="Explain the trend and moving average">Explain trends</button>
+                <button type="button" data-prompt="What are the risks?">Risk checklist</button>
+            </div>
+            <div id="chatMessages" class="chatmessages" role="log" aria-live="polite">
+                <div class="chatmsg bot">
+                    Welcome! Select a currency pair and load its rates, then ask about buy/sell considerations.
+                    I use transparent historical-data rules, not AI-generated forecasts.
+                </div>
+            </div>
+            <form id="advisorForm" class="chatinput">
+                <input id="advisorQuestion" type="text" maxlength="300" placeholder="Ask a currency exchange question..." aria-label="Question for currency advisor" required>
+                <button type="submit">Ask advisor →</button>
+            </form>
+            <p class="muted small">
+                Educational only
+            </p>
+        </section>
+
+        <section class="panel watch" id="watchPanel">
+            <div class="panelhead">
+                <div>
+                    <div class="eyebrow">YOUR SHORTLIST</div>
+                    <h2>Watchlist</h2>
+                </div>
+                <button id="addwatch" class="outline">+ Add selected pair</button>
+            </div>
+            <div id="watchlist" class="watchitems">No currency pairs saved yet.</div>
+            <p class="muted">Your watchlist is saved in this browser, not on a server.</p>
+        </section>
+
+        <footer>
+            Currency Exchange Prediction · Built with Java Spring Boot, HTML, CSS, JavaScript &amp; Chart.js · Historical data via Alpha Vantage
+        </footer>
+    </main>
+</div>
+</body>
+</html>
