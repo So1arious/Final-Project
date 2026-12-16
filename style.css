@@ -1,0 +1,706 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0a1222;
+    color: #dae8f5;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    max-width: 1550px;
+    padding: 40px;
+}
+
+footer {
+    text-align: center;
+    color: #677e9a;
+    font-size: 12px;
+    padding: 30px 0 5px;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.sideheading,
+.eyebrow,
+label {
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    font-weight: 800;
+    color: #8296b3;
+}
+
+.muted {
+    color: #879ab4;
+}
+
+.small {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.positive {
+    color: #43dfab !important;
+}
+
+.negative {
+    color: #ff7183 !important;
+}
+
+.sidebar {
+    position: relative;
+    flex-shrink: 0;
+    width: 245px;
+    padding: 30px 18px;
+    background: #0d1729;
+    border-right: 1px solid #23314a;
+}
+
+.brand {
+    font-size: 17px; /* CHANGED from 20px: the currency site name is longer */
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin-bottom: 52px;
+}
+
+.brand span:last-child {
+    display: block; /* ADDED: puts "Prediction" on its own line so it fits the sidebar */
+    margin: 4px 0 0 39px;
+    color: #4ea9f9;
+}
+
+.brandicon {
+    background: #0d6ae4;
+    color: #ffffff;
+    padding: 8px;
+    border-radius: 10px;
+    margin-right: 6px;
+}
+
+.sideheading {
+    margin: 27px 12px 13px;
+}
+
+.sidebar .nav {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 7px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #91a3bc;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sidebar .nav:hover {
+    background: #1b2d42;
+    color: #dae8f5;
+}
+
+.sidebar .nav.active {
+    background: #032fef;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.sideinfo {
+    padding: 0 12px;
+    line-height: 1.8;
+}
+
+.sidebarbottom {
+    position: absolute;
+    bottom: 32px;
+    left: 27px;
+    color: #4ea9f9;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.sidebarbottom small {
+    color: #8394ae;
+}
+
+header,
+.panelhead,
+.searchpanel,
+.quick,
+.searchrow,
+.ranges {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+header p {
+    margin: 0;
+}
+
+.headerbadge {
+    border: 1px solid #3486ec;
+    border-radius: 20px;
+    padding: 10px 14px;
+    color: #7bbff5;
+    background: #0c2350;
+    font-size: 12px;
+}
+
+input {
+    width: 270px;
+    padding: 14px 16px;
+    background: #0a1526;
+    border: 1px solid #34445e;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #4098f2;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 9px;
+    background: #0365fb;
+    color: #ffffff;
+    padding: 14px 19px;
+    font-weight: 800;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+.quick span {
+    font-size: 10px;
+    color: #8296b3;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.quick button,
+.ranges button,
+.outline {
+    background: #1b2a40;
+    color: #a9bbd2;
+    padding: 10px 12px;
+    border: 1px solid #30405a;
+}
+
+.ranges button.active {
+    background: #032fef;
+    color: #ffffff;
+    border-color: #4098f2;
+}
+
+#status {
+    color: #91a9c3;
+    margin: 16px 2px;
+    min-height: 18px;
+}
+
+.searchpanel,
+.panel,
+.metric {
+    background: #111e32;
+    border: 1px solid #26364f;
+    border-radius: 15px;
+}
+
+.searchpanel {
+    padding: 23px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.searchrow {
+    margin-top: 10px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.metric {
+    padding: 22px;
+}
+
+.metric div {
+    color: #8da1bd;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 28px;
+    margin: 17px 0 9px;
+}
+
+.metric small {
+    color: #8397b1;
+}
+
+.contentgrid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 16px;
+    margin-top: 17px;
+}
+
+.panel {
+    padding: 24px;
+}
+
+.chartwrap {
+    height: 320px;
+    margin-top: 28px;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    color: #91a4bf;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.legend span:first-child {
+    color: #4ea9f9;
+}
+
+/* ADDED: gold, to match the moving average line in the chart */
+.legend span:last-child {
+    color: #ab882f;
+}
+
+.trend {
+    display: inline-block;
+    border: 1px solid #385369;
+    border-radius: 22px;
+    background: #1b2d42;
+    padding: 10px 16px;
+    margin: 22px 0 12px;
+    font-weight: 800;
+}
+
+.consult p {
+    color: #b6d6f7;
+    line-height: 1.9;
+    min-height: 96px;
+}
+
+/* ADDED for the currency converter: removes the empty gap. Delete this if you delete the converter. */
+.consult #convertResult {
+    min-height: 0;
+}
+
+/* OPTIONAL REMOVE: .detail, .detail b and .disclaimer are not used by index.html or script.js */
+.detail {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #2b3b53;
+    padding: 18px 0;
+    color: #9eb0c8;
+}
+
+.detail b {
+    color: #eef5ff;
+}
+
+.disclaimer {
+    background: #19283e;
+    border-radius: 10px;
+    padding: 15px;
+    color: #9aacc4;
+    line-height: 1.7;
+    font-size: 12px;
+    margin-top: 16px;
+}
+
+.watch {
+    margin-top: 17px;
+}
+
+.watch p {
+    font-size: 12px;
+}
+
+.watchitems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.watchitems button {
+    background: #1c3246;
+    color: #7bbff5;
+}
+
+.watch-entry {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #15283d;
+    border: 1px solid #30405a;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.watch-entry .remove-stock {
+    background: transparent;
+    color: #ff9ca9;
+    font-size: 11px;
+    padding: 9px;
+}
+
+.watch-entry .remove-stock:hover {
+    background: #4a2432;
+}
+
+.directory {
+    width: 100%;
+    border-top: 1px solid #2b3a50;
+    padding-top: 19px;
+    margin-top: 4px;
+}
+
+.directorycontrols {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.directorycontrols select,
+.directorycontrols input {
+    background: #0a1526;
+    border: 1px solid #34445e;
+    border-radius: 9px;
+    color: #eef5ff;
+    padding: 11px 13px;
+    min-width: 180px;
+}
+
+.directorycontrols input {
+    flex: 1;
+}
+
+.companylist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 9px;
+    max-height: 245px;
+    overflow: auto;
+}
+
+.company-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    background: #172a40;
+    border: 1px solid #2e425e;
+    color: #ecf5ff;
+    padding: 12px;
+}
+
+.company-item:hover {
+    border-color: #4098f2;
+}
+
+.company-item small {
+    color: #95a9c4;
+    font-weight: 400;
+    font-size: 11px;
+}
+
+.advisor-panel {
+    margin-top: 17px;
+}
+
+.advisortag {
+    border: 1px solid #3486ec;
+    color: #7bbff5;
+    border-radius: 20px;
+    padding: 9px 12px;
+    font-size: 11px;
+}
+
+.promptchips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.promptchips button {
+    background: #1a3046;
+    border: 1px solid #36516d;
+    color: #b6d6f7;
+    padding: 10px 12px;
+}
+
+.chatmessages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 180px;
+    max-height: 350px;
+    overflow: auto;
+    padding: 18px;
+    background: #0a1526;
+    border: 1px solid #2c3f5a;
+    border-radius: 12px;
+}
+
+.chatmsg {
+    max-width: 90%;
+    border-radius: 12px;
+    padding: 12px 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+/* ADDED: stops the HTML indentation from showing in the welcome message */
+.chatmsg.bot:first-child {
+    white-space: normal;
+}
+
+.chatmsg.bot {
+    align-self: flex-start;
+    background: #1b2e45;
+    color: #e0edff;
+}
+
+.chatmsg.user {
+    align-self: flex-end;
+    background: #0d6ae4;
+    color: #ffffff;
+}
+
+.chatinput {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.chatinput input {
+    flex: 1;
+    width: auto;
+}
+
+.forecast-panel {
+    margin-top: 22px;
+}
+
+.forecastcontrols {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.forecastcontrols select {
+    background: #14253b;
+    color: #e6efff;
+    border: 1px solid #40516b;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.forecastcontrols button {
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #0365fb;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.forecastcontrols button:disabled {
+    opacity: 0.5;
+}
+
+.forecastchart {
+    height: 310px;
+    position: relative;
+    margin-top: 18px;
+}
+
+.forecastmetrics {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.forecastmetrics > div {
+    padding: 12px 18px;
+    background: #16283d;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.forecastmetrics strong {
+    font-size: 22px;
+}
+
+.forecastmetrics small {
+    color: #a9b9cf;
+}
+
+.prediction-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+}
+
+.prediction-table td,
+.prediction-table th {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #34435b;
+}
+
+#forecastStatus {
+    margin-top: 12px;
+    color: #a9c6e8;
+}
+
+@media (max-width: 1100px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        position: static;
+        border-right: 0;
+        border-bottom: 1px solid #23314a;
+    }
+
+    .brand {
+        margin-bottom: 12px;
+    }
+
+    /* ADDED: on smaller screens there is room for the name on one line */
+    .brand span:last-child {
+        display: inline;
+        margin: 0;
+    }
+
+    .sidebar .nav {
+        display: inline-block;
+        width: auto;
+        margin-right: 6px;
+    }
+
+    .sidebar .sideheading,
+    .sidebar .sideinfo,
+    .sidebarbottom {
+        display: none;
+    }
+
+    .contentgrid {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    main {
+        padding: 18px;
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .searchpanel,
+    .searchrow,
+    .directorycontrols,
+    .chatinput {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    input,
+    .directorycontrols input,
+    .directorycontrols select {
+        width: 100%;
+    }
+
+    .quick {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .metric {
+        padding: 15px;
+    }
+
+    .metric strong {
+        font-size: 21px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .panelhead {
+        flex-wrap: wrap;
+    }
+
+    .chatmsg {
+        max-width: 100%;
+    }
+}
