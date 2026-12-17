@@ -1,4 +1,4 @@
-ackage com.example.currency;
+package com.example.currency;
 
 // fasterxml fast java processing library which serialize java objects into json.
 import com.fasterxml.jackson.databind.JsonNode;
