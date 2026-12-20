@@ -412,7 +412,7 @@ function drawForecast(predictions) {
                 {
                     label: 'Experimental forecast',
                     data: predicted,
-                    borderColor: '#ab882f',
+                    borderColor: '#ab883f',
                     borderDash: [7, 4],
                     pointRadius: 3,
                     borderWidth: 2
