@@ -4,7 +4,6 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.*;
 
-// Predicts the exchange rate of a currency pair, e.g. EUR-USD. A close is the price of 1 unit of the base currency in the quote currency.
 public final class ForecastService {
     private ForecastService() {}
     public record Observation(String date, double close) {}
@@ -19,7 +18,7 @@ public final class ForecastService {
         }
         int n = Math.min(30, rates.size());
         List<Observation> recent = rates.subList(rates.size() - n, rates.size());
-        // Chronological 80/20 holdout; no future data used to fit validation model.
+
         int split = (int) Math.floor(n * 0.8);
         double[] train = recent.subList(0, split).stream().mapToDouble(Observation::close).toArray();
         double[] validation = recent.subList(split, n).stream().mapToDouble(Observation::close).toArray();
