@@ -1,9 +1,9 @@
 package com.example.currency;
 
-// fasterxml fast java processing library which serialize java objects into json.
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-// springframework provides the web layer: routing, request parameters and HTTP errors.
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -15,13 +15,10 @@ import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
-// RestController returns the responses in JSON format
 @RestController
 @RequestMapping("/api")
 public class CurrencyController {
 
-    // The mapper turns the JSON text from the exchange-rate provider into a tree of key-value pairs, like a dictionary.
-    // Here it is used to look up the daily rates of a currency pair by date.
     private final ObjectMapper mapper = new ObjectMapper();
     private final HttpClient client = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(10))
@@ -65,7 +62,7 @@ public class CurrencyController {
 
     @GetMapping("/currency/{pair}")
     public Map<String, Object> currency(@PathVariable String pair) throws Exception {
-        // EURUSD, EUR-USD, EUR_USD and eur usd are all the same pair.
+        
         pair = pair.toUpperCase(Locale.ROOT).replaceAll("[-_ ]", "");
 
         if (!pair.matches("[A-Z]{6}") || pair.substring(0, 3).equals(pair.substring(3))) {
@@ -79,7 +76,6 @@ public class CurrencyController {
         String quote = pair.substring(3);
         String symbol = base + "-" + quote;
 
-        // Cache is the temporary storage, looked up by currency pair.
         CacheItem saved = cache.get(symbol);
         if (saved != null && saved.expiresAt() > System.currentTimeMillis()) {
             return saved.payload();
