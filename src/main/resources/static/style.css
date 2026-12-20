@@ -323,12 +323,10 @@ button:hover {
     min-height: 96px;
 }
 
-/* ADDED for the currency converter: removes the empty gap. Delete this if you delete the converter. */
 .consult #convertResult {
     min-height: 0;
 }
 
-/* OPTIONAL REMOVE: .detail, .detail b and .disclaimer are not used by index.html or script.js */
 .detail {
     display: flex;
     justify-content: space-between;
@@ -624,7 +622,6 @@ button:hover {
         margin-bottom: 12px;
     }
 
-    /* ADDED: on smaller screens there is room for the name on one line */
     .brand span:last-child {
         display: inline;
         margin: 0;
