@@ -1,5 +1,3 @@
-//Currency Exchange Prediction Front
-//Works with Spring Boot /api/currency/{pair} and /api/forecast/{pair}.
 'use strict';
 let chart = null;
 let forecastChart = null;
@@ -15,7 +13,7 @@ function formatRate(value) {
     if(!Number.isFinite(number)) {
         return 'Data unavailable';
     }
-    const digits = latest?.currency === 'JPY' ? 2 : 4; // yen rates use 2 decimals
+    const digits = latest?.currency === 'JPY' ? 2 : 4; 
     return number.toLocaleString('en-US', {
         minimumFractionDigits: digits,
         maximumFractionDigits: digits
@@ -52,7 +50,7 @@ function renderWatchlist() {
         open.type = 'button';
         open.textContent = pair + '↗';
         open.addEventListener('click', () => {
-            el('symbol').value = pair; // function
+            el('symbol').value = pair; 
             setView('analysis');
             loadRates();
         });
@@ -330,7 +328,6 @@ function advisorReply(question) {
     return snapshot + '\nAsk about buying, selling, holding, risk, or the historical trend. ' + caution;
 }
 
-// Accept either the original ForecastService JSON or the simpler ForecastController JSON.
 function normalizePredictions(result, lastDate) {
     const entries = Array.isArray(result.predictions)
         ? result.predictions
@@ -447,7 +444,6 @@ function drawForecast(predictions) {
     });
 }
 
-// Plain-language summary, for example: EUR-USD is projected to move from 1.0750 to 1.0790 (+0.37%).
 function forecastSummary(pair, predictions, result) {
     const current = Number(result.lastClose ?? latest.price);
     const final = predictions[predictions.length - 1];
@@ -459,7 +455,6 @@ function forecastSummary(pair, predictions, result) {
         + ' (' + (percent >= 0 ? '+' : '') + percent.toFixed(2) + '%) by ' + final.date;
 }
 
-// Compares the model with simply assuming that the rate does not change.
 function modelCheck(result) {
     const model = Number(result.validationMAE ?? NaN);
     const baseline = Number(result.naiveValidationMAE ?? NaN);
@@ -471,7 +466,6 @@ function modelCheck(result) {
         : 'In recent testing, this model did NOT do better than assuming no change from day to day, so treat this forecast with caution.';
 }
 
-// Optional converter: works only when the page has convertAmount and convertResult.
 function updateConverter() {
     const input = el('convertAmount');
     const output = el('convertResult');
