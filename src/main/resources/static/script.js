@@ -234,8 +234,10 @@ const currencyPairs = [
     ['USD-MXN', 'US Dollar / Mexican Peso', 'Emerging markets'],
     ['USD-BRL', 'US Dollar / Brazilian Real', 'Emerging markets'],
     ['USD-INR', 'US Dollar / Indian Rupee', 'Emerging markets'],
-    ['USD-CNY', 'US Dollar / Chinese Yuan', 'Emerging markets']
-
+    ['USD-CNY', 'US Dollar / Chinese Yuan', 'Emerging markets'],
+    ['USD-TRY', 'US Dollar / Turkish Lira', 'Emerging markets'],
+    ['USD-KRW', 'US Dollar / South Korean', 'Emerging markets'],
+    ['USD-PHP', 'US Dollar / Philippine Peso', 'Emerging markets']
 ];
 
 function initializeDirectory() {
