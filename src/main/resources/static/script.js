@@ -155,11 +155,11 @@ function drawChart(count) {
             },
             scales: {
                 x: {
-                    ticks: { color: '#8194af', maxTicksLimit: 7 },
+                    ticks: { color: '#01579B', maxTicksLimit: 7 },
                     grid: { display: false }
                 },
                 y: {
-                    ticks: { color: '#8194af', callback: (value) => formatRate(value) },
+                    ticks: { color: '#01579B', callback: (value) => formatRate(value) },
                     grid: { color: '#23334a' }
                 }
             }
@@ -432,11 +432,11 @@ function drawForecast(predictions) {
             },
             scales: {
                 x: {
-                    ticks: {color: '#8194af', maxTicksLimit: 8},
+                    ticks: {color: '#01579B', maxTicksLimit: 8},
                     grid: {display: false}
                 },
                 y: {
-                    ticks: {color: '#8194af', callback: (value) => formatRate(value)},
+                    ticks: {color: '#01579B', callback: (value) => formatRate(value)},
                     grid: {color: '#23334a'}
                 }
             }
