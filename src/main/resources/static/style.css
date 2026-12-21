@@ -4,7 +4,7 @@
 
 body {
     margin: 0;
-    background: #0a1223;
+    background: #0a1224;
     color: #dae8f5;
     font-family: Inter, "Segoe UI", Arial, sans-serif;
     font-size: 14px;
@@ -302,7 +302,6 @@ button:hover {
     color: #4ea9f9;
 }
 
-/* ADDED: gold, to match the moving average line in the chart */
 .legend span:last-child {
     color: #ab882f;
 }
