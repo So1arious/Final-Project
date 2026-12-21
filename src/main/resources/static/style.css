@@ -5,9 +5,9 @@
 body {
     margin: 0;
     background: #dae8f5;
-    color: #dae8f5;
+    color: #10233f;
     font-family: Inter, "Segoe UI", Arial, sans-serif;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 [hidden] {
@@ -29,44 +29,44 @@ main {
 footer {
     text-align: center;
     color: #677e9a;
-    font-size: 12px;
+    font-size: 14px;
     padding: 30px 0 5px;
 }
 
 h1 {
-    font-size: 32px;
+    font-size: 36px;
     margin: 8px 0;
 }
 
 h2 {
-    font-size: 19px;
+    font-size: 22px;
     margin: 8px 0;
 }
 
 .sideheading,
 .eyebrow,
 label {
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 1.7px;
     font-weight: 800;
-    color: #8296b3;
+    color: #4a5d78;
 }
 
 .muted {
-    color: #879ab4;
+    color: #4a5d78;
 }
 
 .small {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.6;
 }
 
 .positive {
-    color: #43dfab !important;
+    color: #0f8a5f !important;
 }
 
 .negative {
-    color: #ff7183 !important;
+    color: #c62839 !important;
 }
 
 .sidebar {
@@ -74,7 +74,7 @@ label {
     flex-shrink: 0;
     width: 245px;
     padding: 30px 18px;
-    background: #0d1729;
+    background: #0277BD;
     border-right: 1px solid #23314a;
 }
 
@@ -232,7 +232,7 @@ button:hover {
 .searchpanel,
 .panel,
 .metric {
-    background: #111e32;
+    background: #0288D1;
     border: 1px solid #26364f;
     border-radius: 15px;
 }
