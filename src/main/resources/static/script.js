@@ -160,7 +160,7 @@ function drawChart(count) {
                 },
                 y: {
                     ticks: { color: '#01579B', callback: (value) => formatRate(value) },
-                    grid: { color: '#23334a' }
+                    grid: { color: '#dbe6f3' }
                 }
             }
         }
@@ -423,7 +423,7 @@ function drawForecast(predictions) {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: {labels: {color: '#b7c7dd'}},
+                legend: {labels: {color: '#33475f'}},
                 tooltip: {
                     callbacks: {
                         label: (context) => context.dataset.label + ': ' + formatRate(context.parsed.y)
@@ -437,7 +437,7 @@ function drawForecast(predictions) {
                 },
                 y: {
                     ticks: {color: '#01579B', callback: (value) => formatRate(value)},
-                    grid: {color: '#23334a'}
+                    grid: {color: '#dbe6f3'}
                 }
             }
         }
