@@ -500,8 +500,8 @@ button:hover {
 
 .chatmsg.bot {
     align-self: flex-start;
-    background: #1b2e45;
-    color: #e0edff;
+    background: #eef4fb;
+    color: #10233f;
 }
 
 .chatmsg.user {
@@ -534,9 +534,9 @@ button:hover {
 }
 
 .forecastcontrols select {
-    background: #14253b;
-    color: #e6efff;
-    border: 1px solid #40516b;
+    background: #eef4fb;
+    color: #10233f;
+    border: 1px solid #c9d9ec;
     padding: 10px;
     border-radius: 8px;
 }
@@ -570,7 +570,7 @@ button:hover {
 
 .forecastmetrics > div {
     padding: 12px 18px;
-    background: #16283d;
+    background: #eef4fb;
     border-radius: 9px;
     display: flex;
     flex-direction: column;
@@ -582,7 +582,7 @@ button:hover {
 }
 
 .forecastmetrics small {
-    color: #a9b9cf;
+    color: #4a5d78;
 }
 
 .prediction-table {
@@ -595,12 +595,12 @@ button:hover {
 .prediction-table th {
     text-align: left;
     padding: 10px;
-    border-bottom: 1px solid #34435b;
+    border-bottom: 1px solid #c9d9ec;
 }
 
 #forecastStatus {
     margin-top: 12px;
-    color: #a9c6e8;
+    color: #4a5d78;
 }
 
 @media (max-width: 1100px) {
@@ -614,7 +614,7 @@ button:hover {
         padding: 16px;
         position: static;
         border-right: 0;
-        border-bottom: 1px solid #23314a;
+        border-bottom: 1px solid #c9d9ec;
     }
 
     .brand {
