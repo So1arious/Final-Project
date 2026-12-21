@@ -111,20 +111,20 @@ label {
     border: 0;
     border-radius: 9px;
     background: transparent;
-    color: #91a3bc;
+    color: #0b2a5b;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
     text-align: left;
     cursor: pointer;
 }
 
 .sidebar .nav:hover {
     background: #eef4fb;
-    color: #10233f;
+    color: #0b2a5b;
 }
 
 .sidebar .nav.active {
-    background: #eef4fb;
+    background: #032fef;
     color: #ffffff;
     font-weight: 700;
 }
