@@ -79,14 +79,14 @@ label {
 }
 
 .brand {
-    font-size: 17px; /* CHANGED from 20px: the currency site name is longer */
+    font-size: 18px; 
     font-weight: 800;
     letter-spacing: -0.8px;
     margin-bottom: 52px;
 }
 
 .brand span:last-child {
-    display: block; /* ADDED: puts "Prediction" on its own line so it fits the sidebar */
+    display: block; 
     margin: 4px 0 0 39px;
     color: #4ea9f9;
 }
@@ -494,7 +494,6 @@ button:hover {
     white-space: pre-wrap;
 }
 
-/* ADDED: stops the HTML indentation from showing in the welcome message */
 .chatmsg.bot:first-child {
     white-space: normal;
 }
