@@ -236,7 +236,7 @@ const currencyPairs = [
     ['USD-INR', 'US Dollar / Indian Rupee', 'Emerging markets'],
     ['USD-CNY', 'US Dollar / Chinese Yuan', 'Emerging markets'],
     ['USD-TRY', 'US Dollar / Turkish Lira', 'Emerging markets'],
-    ['USD-KRW', 'US Dollar / South Korean', 'Emerging markets'],
+    ['USD-KRW', 'US Dollar / South Korean Won', 'Emerging markets'],
     ['USD-PHP', 'US Dollar / Philippine Peso', 'Emerging markets']
 ];
 
