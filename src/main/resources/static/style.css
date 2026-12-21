@@ -175,7 +175,7 @@ header p {
 input {
     width: 270px;
     padding: 14px 16px;
-    background: #0a1526;
+    background: #f4f8fd;
     border: 1px solid #34445e;
     border-radius: 9px;
     color: #fff;
@@ -211,7 +211,7 @@ button:hover {
 .quick button,
 .ranges button,
 .outline {
-    background: #1b2a40;
+    background: #B3E5FC;
     color: #a9bbd2;
     padding: 10px 12px;
     border: 1px solid #30405a;
