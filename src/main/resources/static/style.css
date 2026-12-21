@@ -294,31 +294,31 @@ button:hover {
 .legend {
     display: flex;
     gap: 20px;
-    color: #91a4bf;
-    font-size: 12px;
+    color:#4a5d78;
+    font-size: 14px;
     margin-top: 12px;
 }
 
 .legend span:first-child {
-    color: #4ea9f9;
+    color: #0d6ae4;
 }
 
 .legend span:last-child {
-    color: #ab882f;
+    color: #8a6d1f;
 }
 
 .trend {
     display: inline-block;
-    border: 1px solid #385369;
+    border: 1px solid #c9d9ec;
     border-radius: 22px;
-    background: #1b2d42;
+    background: #eef4fb;
     padding: 10px 16px;
     margin: 22px 0 12px;
     font-weight: 800;
 }
 
 .consult p {
-    color: #b6d6f7;
+    color: #2b3f5c;
     line-height: 1.9;
     min-height: 96px;
 }
@@ -330,22 +330,22 @@ button:hover {
 .detail {
     display: flex;
     justify-content: space-between;
-    border-top: 1px solid #2b3b53;
+    border-top: 1px solid #c9d9ec;
     padding: 18px 0;
-    color: #9eb0c8;
+    color: #4a5d78;
 }
 
 .detail b {
-    color: #eef5ff;
+    color: #10233f;
 }
 
 .disclaimer {
-    background: #19283e;
+    background: #eef4fb;
     border-radius: 10px;
     padding: 15px;
-    color: #9aacc4;
+    color: #4a5d78;
     line-height: 1.7;
-    font-size: 12px;
+    font-size: 14px;
     margin-top: 16px;
 }
 
@@ -354,7 +354,7 @@ button:hover {
 }
 
 .watch p {
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .watchitems {
@@ -365,34 +365,34 @@ button:hover {
 }
 
 .watchitems button {
-    background: #1c3246;
-    color: #7bbff5;
+    background: #eef4fb;
+    color: #0d6ae4;
 }
 
 .watch-entry {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: #15283d;
-    border: 1px solid #30405a;
+    background: #eef4fb;
+    border: 1px solid #c9d9ec;
     border-radius: 10px;
     padding: 5px;
 }
 
 .watch-entry .remove-stock {
     background: transparent;
-    color: #ff9ca9;
-    font-size: 11px;
+    color: #c62839;
+    font-size: 13px;
     padding: 9px;
 }
 
 .watch-entry .remove-stock:hover {
-    background: #4a2432;
+    background: #fde7ea;
 }
 
 .directory {
     width: 100%;
-    border-top: 1px solid #2b3a50;
+    border-top: 1px solid #c9d9ec;
     padding-top: 19px;
     margin-top: 4px;
 }
@@ -405,10 +405,10 @@ button:hover {
 
 .directorycontrols select,
 .directorycontrols input {
-    background: #0a1526;
-    border: 1px solid #34445e;
+    background: #f4f8fd;
+    border: 1px solid #c9d9ec;
     border-radius: 9px;
-    color: #eef5ff;
+    color: #10233f;
     padding: 11px 13px;
     min-width: 180px;
 }
@@ -431,9 +431,9 @@ button:hover {
     align-items: flex-start;
     text-align: left;
     gap: 4px;
-    background: #172a40;
-    border: 1px solid #2e425e;
-    color: #ecf5ff;
+    background: #eef4fb;
+    border: 1px solid #c9d9ec;
+    color: #10233f;
     padding: 12px;
 }
 
@@ -442,7 +442,7 @@ button:hover {
 }
 
 .company-item small {
-    color: #95a9c4;
+    color: #4a5d78;
     font-weight: 400;
     font-size: 11px;
 }
@@ -453,10 +453,10 @@ button:hover {
 
 .advisortag {
     border: 1px solid #3486ec;
-    color: #7bbff5;
+    color: #0d6ae4;
     border-radius: 20px;
     padding: 9px 12px;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .promptchips {
@@ -467,9 +467,9 @@ button:hover {
 }
 
 .promptchips button {
-    background: #1a3046;
-    border: 1px solid #36516d;
-    color: #b6d6f7;
+    background: #eef4fb;
+    border: 1px solid #c9d9ec;
+    color: #2b3f5c;
     padding: 10px 12px;
 }
 
@@ -481,8 +481,8 @@ button:hover {
     max-height: 350px;
     overflow: auto;
     padding: 18px;
-    background: #0a1526;
-    border: 1px solid #2c3f5a;
+    background: #f4f8fd;
+    border: 1px solid #c9d9ec;
     border-radius: 12px;
 }
 
